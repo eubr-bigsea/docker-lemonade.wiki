@@ -43,8 +43,7 @@ git branch #Mostra a branch que está ativa
 
 2.1.1 Criação do ambiente virtual
 
-A etapa seguinte é a criação de um ambiente virtual para realizar as operações no mó-
-dulo (instalação das bibliotecas e execução do módulo). Esse ambiente virtual deve ser
+A etapa seguinte é a criação de um ambiente virtual para realizar as operações no módulo (instalação das bibliotecas e execução do módulo). Esse ambiente virtual deve ser
 compatível com a versão do Python em que está configurado cada módulo. Para criar
 um ambiente virtual utilizamos o comando virtualenv. Como estamos no módulo Stand,
 a versão que ele está utilizando é o Python 3, portanto, além do comando acima deve-se
@@ -68,9 +67,9 @@ Por fim, iremos executar o módulo Stand utilizando a linha de comando abaixo. E
 linha de comando ativa o arquivo de configuração stand.yaml, entretanto, por motivo de
 segurança este arquivo não se encontra no github devendo ser construído para execução
 do Stand. OBS.: Caso o arquivo de configuração esteja localizado no diretório anterior,
-altera-se no comando abaixo: =../stand.yaml.
+altera-se no comando abaixo: =../conf/stand-config.yaml.
 
-PYTHONPATH=. STAND_CONFIG=stand.yaml python stand/app.py
+PYTHONPATH=. STAND_CONFIG=conf/stand-config.yaml python stand/app.py
 
 2.2 Tahiti
 
@@ -87,11 +86,9 @@ Figura 5).
 
 4. Instalar as bibliotecas do módulo tahiti localizadas no arquivo requirements.txt (ver
 exemplo na Figura 6).
-5. Executar o módulo do tahiti utilizando o comando OBS.: Caso o arquivo de
-configuração esteja localizado no diretório anterior, altera-se no comando abaixo:
-=../tahiti.yaml:
-PYTHONPATH=. TAHITI_CONFIG=tahiti.yaml python tahiti/app.py (É necessário
-antes construir o arquivo de configuração tahiti.yaml ).
+5. Executar o módulo do tahiti utilizando o comando:
+PYTHONPATH=. TAHITI_CONFIG=<docker lemonade root>tahiti/conf/tahiti-config.yaml python tahiti/app.py (É necessário
+antes construir o arquivo de configuração conf/tahiti-config.yaml ).
 
 2.3 Juicer
 
@@ -112,11 +109,9 @@ Figura 5).
 5. Instalar o Redis (Ver instruções na Seção 2.3.1).
 6. Baixar o Apache Hadoop e configurar as variáveis de ambiente necessárias (Ver
 instruções na Seção 2.3.2).
-7. Executar o módulo do juicer utilizando o comando. OBS.: Caso o arquivo de
-configuração esteja localizado no diretório anterior, altera-se no comando abaixo:
-../juicer.yaml.:
-PYTHONPATH=. JUICER_CONFIG=juicer.yaml python juicer/runner/server.py
--c juicer.yaml (É necessário antes construir o arquivo de configuração juicer.yaml ).
+7. Executar o módulo do juicer utilizando o comando. 
+PYTHONPATH=. JUICER_CONFIG=conf/juicer-config.yaml python juicer/runner/server.py
+-c conf/juicer-config.yaml (É necessário antes construir o arquivo de configuração conf/juicer-config.yaml ).
 8. Caso você deseje trabalhar com a plataforma Spark, siga as instruções de instalação
 e configuração mostradas na Seção 2.3.3.
 
@@ -124,14 +119,15 @@ Um detalhe importante do Juicer é que ele possui um serviço denominado Minion,
 utilizado somente quando se deseja gerar o código-fonte final, o qual utiliza o mesmo
 ambiente virtual do Juicer. Um minion é ativado para controlar um determinado fluxo de
 trabalho (workflow ), designado pelo número de ID do workflow. O comando de ativação
-de um minion é o seguinte. OBS.: Caso o arquivo de configuração esteja localizado no
-diretório anterior, altera-se no comando abaixo: ../juicer.yaml.:
-PYTHONPATH=. python juicer/app.py -c juicer.yaml -w <workflow_id>
+de um minion é o seguinte. 
+OBS.: Caso o arquivo de configuração esteja localizado no
+diretório anterior, altera-se no comando abaixo: ../conf/juicer-config.yaml.:
+PYTHONPATH=. python juicer/app.py -c conf/juicer-config.yaml -w <workflow_id>
 Como o minion default do Juicer não é utilizado, antes da execução do comando acima
 deve-se executar outro comando para matar qualquer minion ativo. A linha de comandos
 seguinte realiza essa operação e cria um novo minion para a workflow designada pelo ID.
 $ pkill -f minion; pkill -SIGINT -f minion; PYTHONPATH=. python
-juicer/runner/minion.py -c juicer.yaml -w <workflow_id>
+juicer/runner/minion.py -c conf/juicer-config.yaml -w <workflow_id>
 
 2.3.1 Instalação do Redis
 
@@ -175,6 +171,7 @@ o modo Insert) e, em seguida, digite as variáveis de ambiente e seus respectivo
 descompactado do Hadoop.
 Pressione Esc e, depois, digite :wq. Pressione a tecla Enter para que o arquivo seja
 salvo e o Vim encerrado. Para executar o script digite o comando:
+
 source inicia.sh
 
 2.3.3 Instalação do Spark
@@ -210,8 +207,8 @@ Figura 5).11
 4. Instalar as bibliotecas do módulo limonero localizadas no arquivo requirements.txt
 (ver exemplo na Figura 6).
 5. Executar o módulo do limonero utilizando o comando:
-PYTHONPATH=. LIMONERO_CONFIG=limonero.yaml python limonero/app.py
-(É necessário antes construir o arquivo de configuração limonero.yaml ).
+PYTHONPATH=. LIMONERO_CONFIG=conf/limonero-config.yaml python limonero/app.py
+(É necessário antes construir o arquivo de configuração conf/limonero-config.yaml ).
 
 2.5 Caipirinha
 Para execução do módulo Caipirinha, pode-se utilizar um já existente. No caso, de se
@@ -226,9 +223,8 @@ Figura 5).
 4. Instalar as bibliotecas do módulo caipirinha localizadas no arquivo requirements.txt
 (ver exemplo na Figura 6).
 5. Executar o módulo do caipirinha utilizando os comandos:
-PYTHONPATH=. CAIPIRINHA_CONFIG=caipirinha.yaml PYTHONPATH=. python
-caipirinha/app.py (É necessário antes construir o arquivo de configuração caipir-
-inha.yaml ).
+PYTHONPATH=. CAIPIRINHA_CONFIG=conf/caipirinha-config.yaml PYTHONPATH=. python
+caipirinha/app.py (É necessário antes construir o arquivo de configuração conf/caipirinha-config.yaml ).
 
 3 Considerações Finais
 
