@@ -53,6 +53,7 @@ ativa.
 
 ![Figura 4](fig/fig4.png)
 
+Figura 4
 
 
 ## 2.1.1 Criação do ambiente virtual
@@ -201,6 +202,8 @@ Para configurar as variáveis de ambiente recomenda-se criar um arquivo de scrip
 o exemplo na [Figura 7](fig/fig7.png).
 
 ![Figura 7](fig/fig7.png)
+
+Figura 7
 
 Para criação do script no modo via terminal, utilize o comando vi. Abra o arquivo e
 digite:
